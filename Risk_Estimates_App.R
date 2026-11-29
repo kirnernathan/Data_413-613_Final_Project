@@ -3,10 +3,10 @@
 # ============================================================
 
 if (!require("pacman")) install.packages("pacman")
-pacman::p_load(shiny, tidyverse, scales)
-
-
-data_RE <- "Risk_Estimates.csv"   # CSV in the same folder as app.R
+pacman::p_load(shiny, tidyverse, scales,shinythemes)
+library(shinythemes)
+library(tidyverse)
+data_RE <- ("Risk_Estimates.csv")  # CSV in the same folder as app.R
 
 # Column with the NUMBER OF CANCER CASES in each row (cancer within one year of the screening mammogram)
 Cases_for_each_col <- "cancer_count"
@@ -85,6 +85,8 @@ filter_inputs <- lapply(names(vars), function(v) {
 })
 
 ui <- fluidPage(
+    uiOutput("theme_ui"),
+    checkboxInput("dark_mode", "Dark mode", value = FALSE),
   titlePanel("Breast Cancer Risk Factor Explorer"),
   sidebarLayout(
     sidebarPanel(
@@ -129,6 +131,12 @@ ui <- fluidPage(
 # 5. SERVER
 # ------------------------------------------------------------
 server <- function(input, output, session) {
+  output$theme_ui <- renderUI({
+    th <- if (isTRUE(input$dark_mode)) "darkly" else "flatly"
+    tags$link(rel = "stylesheet", type = "text/css",
+              href = shinythemes::shinytheme(th))
+  })
+  
   
   # Current selections as a named list
   sel <- reactive({
