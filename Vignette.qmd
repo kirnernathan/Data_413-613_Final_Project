@@ -1,0 +1,70 @@
+---
+title: "Vignette"
+author: "Ananya Rajan, Nathan Kirner, Fatoumatta Demba, Eshanya Thanuj"
+format: html
+editor: visual
+---
+
+# 1. Use Case
+
+The Breast Cancer Risk Factor Explorer is an interactive Shiny application designed to help users explore breast cancer-related characteristics and observed cancer rates among different groups of women. It is intended for students, researchers, healthcare analysts, and individuals interested in understanding patterns in breast cancer data.
+
+The application addresses the difficulty of identifying and comparing patterns in large datasets containing multiple breast cancer-related characteristics. Users can select characteristics such as age, race and ethnicity, family history, breast density, BMI, and menopausal status to identify groups of women with similar profiles. The application then provides interactive visualizations and statistical summaries to compare the selected group with all women in the dataset. Its purpose is to make breast cancer data easier to explore and interpret without requiring programming or advanced statistical knowledge.
+
+# 2. Literature Review and Rationale
+
+Previous research highlights the importance of early breast cancer detection and understanding individual risk factors. Wang (2017) reviewed breast cancer detection methods, including mammography, ultrasound, MRI, and newer technologies. The review identifies mammography as the standard screening method but discusses its limitations, particularly for women with dense breast tissue and younger women. This supports the importance of exploring breast cancer-related characteristics in screening populations.
+
+García-Sancha et al. (2025) examined modifiable and non-modifiable breast cancer risk factors, including age, race and ethnicity, family history, breast density, reproductive history, hormone therapy, and body weight. This research directly supports the selection of demographic and health-related characteristics included as filters in the application. Similarly, Hoque et al. (2024) reviewed breast cancer risk factors, screening, diagnosis, and prevention, highlighting the growing importance of personalized, risk-based screening approaches. Together, these studies provide background for examining differences between groups of women using individual characteristics.
+
+Hoinoiu et al. (2025) explored research on breast cancer recurrence in postmenopausal women and identified factors such as tumor characteristics, age, obesity, hormone therapy, and lifestyle. Although their study focuses on recurrence rather than initial cancer development, it demonstrates the importance of examining different factors when studying breast cancer outcomes.
+
+These four studies provide the background and rationale for the Breast Cancer Risk Factor Explorer. They support the use of demographic, reproductive, and health-related characteristics to explore breast cancer data. The application makes these comparisons accessible through interactive filters, visualizations, and observed cancer rate estimates. It is an exploratory tool rather than a validated individual risk prediction or recurrence model.
+
+# 3. Required Packages
+
+The application was developed using R and the Shiny framework. The following packages are required:
+
+-   **shiny:** Creates the interactive web application and manages user inputs and outputs.
+-   **tidyverse:** Supports data importing, cleaning, manipulation, and visualization through packages such as dplyr, readr, tibble, and ggplot2.
+-   **scales:** Formats numerical values and percentages displayed in the application.
+-   **shinythemes:** Provides the visual themes, including Flatly and Darkly.
+-   **pacman:** Simplifies the installation and loading of required R packages.
+
+The application does not specify fixed package versions. The installed versions can be checked in R using `packageVersion()`.
+
+# 4. Data Source and Structure
+
+The default data source is the CSV file named `Risk_Estimates.csv`, which must be located in the same directory as the application's `app.R` file. The dataset contains nine categorical variables: age group, race and ethnicity, first-degree family history of breast cancer, age at first childbirth, BI-RADS breast density, current hormone therapy use, menopausal status, BMI range, and previous breast procedures such as biopsy or aspiration.
+
+The dataset also includes a `count` variable representing the number of women in each record. If this variable is absent, the application assigns a value of one to each row. The `cancer_count` variable represents the number of cancer cases in each record within one year of the screening mammogram. This variable is used to calculate observed cancer rates. Missing or blank categorical values are classified as "Unknown."
+
+# 5. Exploratory Data Analysis: Inputs, Controls, and Outputs
+
+The application has three main tabs: "Women like you," "Compare a factor," and "Risk."
+
+The first tab, **Women like you**, allows users to select characteristics using dropdown menus in the left sidebar. Users can select age group, race and ethnicity, family history, age at first childbirth, breast density, hormone therapy use, menopausal status, BMI range, and previous breast procedures. Each dropdown includes an "All" option to leave a characteristic unrestricted.
+
+After making selections, the application filters the dataset to identify women matching the selected profile. It displays the number of matching women and their percentage of the overall dataset, including a 95% confidence interval. A bar chart titled "How your profile narrows the group" shows how the number of women decreases as additional characteristics are selected. If fewer than 100 women match, a warning indicates that the results may be unstable.
+
+The second tab, **Compare a factor**, allows users to select a characteristic for comparison. A grouped bar chart compares the distribution of categories among the selected subgroup with the distribution among all women in the dataset. For example, users can examine how family history is distributed among women with a particular age group and breast density compared with the overall population.
+
+# 6. Statistical Analysis: Inputs, Controls, and Outputs
+
+The third tab, **Risk**, compares observed cancer rates between the selected subgroup and all women in the dataset. The application calculates the observed rate by dividing the total number of cancer cases (`cancer_count`) by the total number of women represented by the `count` variable.
+
+The application automatically uses the sidebar selections to calculate the rate for the matching subgroup. Outputs include the observed cancer rate for the selected subgroup, the overall observed cancer rate, 95% confidence intervals, and the ratio comparing the subgroup rate with the overall rate.
+
+A bar chart displays both observed rates with error bars representing the 95% confidence intervals. The application uses the `prop.test()` function in R to calculate these intervals. These results help users explore differences in observed cancer rates across groups. However, they represent observed outcomes within one year of the screening mammogram and should not be interpreted as an individual's probability of developing breast cancer or as a five-year or lifetime risk estimate.
+
+The application also includes a reset button to clear all selections and a dark mode option to change the interface appearance.
+
+# 7. References
+
+García-Sancha, N., Corchado-Cobos, R., & Pérez-Losada, J. (2025). Understanding susceptibility to breast cancer: From risk factors to prevention strategies. *International Journal of Molecular Sciences, 26*(7), 2993. https://doi.org/10.3390/ijms26072993
+
+Hoque, N., Choudhury, A., Baishya, D., & Deka, H. (2024). Comprehensive review of breast cancer risk factors, diagnosis, screening, and treatment methods. *Journal of Applied Pharmaceutical Research, 12*(5), 16–27. https://doi.org/10.69857/joapr.v12i5.606
+
+Hoinoiu, T., Piţ, D., Oprean, C., Hoinoiu, B., Diaconescu, A., Grujic, L., Luca, M. M., & Grujic, D. (2025). Risk factors for breast cancer recurrence in postmenopausal women: A bibliometric study. *Frontiers in Oncology, 15*, Article 1522713. https://doi.org/10.3389/fonc.2025.1522713
+
+Wang, L. (2017). Early diagnosis of breast cancer. *Sensors, 17*(7), 1572. https://doi.org/10.3390/s17071572
